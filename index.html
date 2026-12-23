@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>高圧ガス販売主任者学習｜統合トップダッシュボード</title>
+  <style>
+    /* ==========================================================================
+       ベースリセット & ソフトスレートテーマ（個別ツール①〜⑤の白基調と視覚的に区別）
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #e2e8f0; /* 落ち着いたクールスレートグレー */
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       ヘッダー（トップ画面専用の深いスレートアクセント＋落ち着いたスレート面）
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+      border-top: 4px solid #1e293b; /* トップ画面識別用の深いネイビースレート帯 */
+      border-bottom: 1px solid #cbd5e1;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 0 16px;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* メインタイトル（19px / 700 / #0f172a） */
+    .main-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    /* ツール名の右側の生成日時（ツール名より2サイズ小さい 13px / 薄いグレー） */
+    .generated-at {
+      font-size: 13px;
+      font-weight: 400;
+      color: #64748b;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .sub-caption {
+      font-size: 12px;
+      color: #475569;
+      margin: 4px 0 10px 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 統一ボタンスタイル */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid #94a3b8;
+      background-color: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+      min-height: 34px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-emerald {
+      background-color: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .btn-amber {
+      background-color: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .btn-ghost {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      min-height: 30px;
+    }
+
+    /* ナビゲーションタブ（統一書式） */
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 4px;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn.active {
+      color: #1e3a8a;
+      border-bottom-color: #1e3a8a;
+    }
+
+    /* ==========================================================================
+       メインコンテナ & セクションカード（トーンを落とした #f1f5f9 〜 #f8fafc）
+       ========================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 88px 16px;
+    }
+
+    .section-card {
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       4列KPIグリッド（ソフトスレートカード）
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .kpi-value.blue { color: #1d4ed8; }
+    .kpi-value.emerald { color: #047857; }
+    .kpi-value.amber { color: #b45309; }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* ==========================================================================
+       プログレスバー & 科目別サマリー
+       ========================================================================== */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #2563eb;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.emerald {
+      background-color: #10b981;
+    }
+
+    .progress-fill.indigo {
+      background-color: #4f46e5;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       ツール①〜⑤ 統合カード一覧
+       ========================================================================== */
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .tool-card.tech {
+      border-left-color: #059669;
+    }
+
+    .tool-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tool-badge-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+
+    .badge-law {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge-tech {
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-status-sync {
+      background-color: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+    }
+
+    .badge-status-active {
+      background-color: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .tool-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .tool-scope {
+      font-size: 12px;
+      color: #475569;
+      margin: 2px 0 8px 0;
+    }
+
+    .tool-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #334155;
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .tool-metric-item strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* 単元内訳アコーディオン */
+    .unit-breakdown {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #94a3b8;
+      display: none;
+    }
+
+    .unit-breakdown.open {
+      display: block;
+    }
+
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      background-color: #e2e8f0;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .unit-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       フォーム & 設定入力
+       ========================================================================== */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .inline-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .inline-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       常時表示「トップのダッシュボードへ戻る」フローティングバー & プレビュー画面
+       ========================================================================== */
+    .floating-top-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(241, 245, 249, 0.96);
+      border-top: 1px solid #94a3b8;
+      padding: 8px 16px;
+      z-index: 120;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .floating-top-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* アプリ内ツールミニビュー（リンク未設定時・内蔵プレビュー遷移時） */
+    .preview-banner {
+      background-color: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       トースト通知 & モーダル（alert不使用）
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #f8fafc;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ヘッダー（トップダッシュボード専用ソフトスレート調） -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="title-group">
+          <h1 class="main-title">高圧ガス販売主任者学習｜統合トップダッシュボード</h1>
+          <span class="generated-at">2026/12/11 11:12:00</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-now" title="同一ブラウザ内のツール①〜⑤の進捗を再集計">
+            ↻ 進捗再集計
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-copy-top-url">
+            🔗 トップURLをコピー
+          </button>
+        </div>
+      </div>
+      <p class="sub-caption">
+        第一種販売主任者試験 対策統合ポータル（ツール①〜⑤・全172問の進捗一元管理＆相互リンク）
+      </p>
+
+      <!-- タブナビゲーション -->
+      <nav class="tab-bar" aria-label="メインメニュー">
+        <button type="button" class="tab-btn active" data-tab="dashboard">📊 総合ダッシュボード</button>
+        <button type="button" class="tab-btn" data-tab="details">⚙️ ツール別詳細・URL/進捗同期</button>
+        <button type="button" class="tab-btn" data-tab="backup">💾 学習ログ・バックアップ</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         プレビュー／個別ツール状態表示モード（トップへ戻る導線確認用）
+         ====================================================================== -->
+    <section id="view-tool-bridge" class="hidden">
+      <div class="preview-banner">
+        <div>
+          <strong style="font-size: 14px; color: #1e3a8a;" id="bridge-tool-title">ツール①「高圧ガス販売主任者学習」</strong>
+          <div style="font-size: 12px; color: #334155;" id="bridge-tool-desc">個別ツールのミニダッシュボード＆クイック進捗更新ビュー</div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="returnToTopDashboard()">
+          ← トップのダッシュボードへ戻る
+        </button>
+      </div>
+
+      <div class="section-card" id="bridge-card-body"></div>
+    </section>
+
+    <!-- ======================================================================
+         タブ1：総合ダッシュボード
+         ====================================================================== -->
+    <section id="view-dashboard">
+      <!-- 4列KPIカード（既存ツール①〜⑤ 完全統一フォーマット） -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">全体習得率</div>
+          <div class="kpi-value blue" id="kpi-mastery-rate">0%</div>
+          <div class="kpi-sub" id="kpi-mastery-count">0 / 172問 習得済み</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">累計演習回数</div>
+          <div class="kpi-value" id="kpi-total-attempts">0回</div>
+          <div class="kpi-sub">ツール①〜⑤ 合計解答数</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">要復習</div>
+          <div class="kpi-value amber" id="kpi-review-count">0問</div>
+          <div class="kpi-sub">弱点・未定着の合計問題数</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">学習継続状況</div>
+          <div class="kpi-value emerald" id="kpi-streak-days">0日</div>
+          <div class="kpi-sub" id="kpi-last-studied">最終学習：----/--/-- --:--</div>
+        </div>
+      </div>
+
+      <!-- 科目別進捗サマリー（1. 法令 100問 / 2. 保安管理技術 72問） -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📈 科目別 全体進捗サマリー（全172問）</h2>
+          <span style="font-size: 12px; color: #64748b;" id="sync-status-text">自動ストレージ検出: 準備完了</span>
+        </div>
+
+        <div class="subject-grid">
+          <div class="subject-box">
+            <div class="subject-top">
+              <span style="color: #1d4ed8;">1. 法令（ツール①〜③・全100問）</span>
+              <span id="law-summary-text">0% (0/100問)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="law-progress-bar" style="width: 0%;"></div>
+            </div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 6px;">
+              高圧ガス保安法に係る法令（単元①〜⑦）
+            </div>
+          </div>
+
+          <div class="subject-box">
+            <div class="subject-top">
+              <span style="color: #047857;">2. 保安管理技術（ツール④〜⑤・全72問）</span>
+              <span id="tech-summary-text">0% (0/72問)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill emerald" id="tech-progress-bar" style="width: 0%;"></div>
+            </div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 6px;">
+              基礎理論・ガス性質・材料・燃焼器・供給・バルク等（単元①〜⑤）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ①〜⑤「高圧ガス販売主任者学習」一覧＆リンクカード -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">📚 ツール①〜⑤「高圧ガス販売主任者学習」一覧・進捗リンク</h2>
+          <span style="font-size: 12px; color: #64748b;">各ツールを開く・進捗JSONを取り込む</span>
+        </div>
+
+        <div class="tool-list" id="tools-container">
+          <!-- JSで①〜⑤のカードを生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         タブ2：ツール別詳細・URL/進捗同期
+         ====================================================================== -->
+    <section id="view-details" class="hidden">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🔗 各ツール①〜⑤のリンクURL設定 ＆ 進捗手動同期</h2>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveAllToolSettings()">
+            💾 設定・進捗をすべて保存
+          </button>
+        </div>
+        <p style="font-size: 12px; color: #475569; margin: 0 0 14px 0;">
+          各ツール（①〜⑤）の公開URLやファイルパスを設定すると、トップダッシュボードの「ツールを開く」ボタンから同じタブ内で直接移動できます。<br />
+          また、別端末や別URLで学習している場合も、各ツールから出力したJSONの貼り付けや数値の直接反映が可能です。
+        </p>
+
+        <div id="settings-tools-container" class="tool-list">
+          <!-- JSで①〜⑤の設定フォームを生成 -->
+        </div>
+      </div>
+
+      <!-- 各ツール①〜⑤から「トップダッシュボードへ戻る」ための連携ガイド -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">🧭 各ツール①〜⑤から「トップダッシュボードへ戻る」連携方法</h2>
+        </div>
+        <div style="font-size: 13px; color: #334155; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
+          <p style="margin: 0 0 8px 0;">
+            <strong>1. ブラウザの「戻る」またはトップURLブックマークで戻る</strong><br />
+            本ダッシュボードからリンクを開いた場合、ブラウザの戻る操作、または以下の<strong>「トップダッシュボード戻り用URL」</strong>からいつでもトップ画面（<code>#top</code>）へ戻れます。
+          </p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px;">
+            <input type="text" id="top-return-url-display" class="form-input" readonly style="flex: 1; min-width: 220px; background: #fff;" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyTopDashboardUrl()">📋 戻り用URLをコピー</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         タブ3：学習ログ・バックアップ
+         ====================================================================== -->
+    <section id="view-backup" class="hidden">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">💾 統合学習ログ・JSONバックアップ管理</h2>
+        </div>
+        <p style="font-size: 12px; color: #475569; margin: 0 0 12px 0;">
+          ツール①〜⑤の集約進捗データおよび各ツールのリンクURL設定をJSON形式でエクスポート・インポートできます。別端末への引き継ぎやバックアップにご利用ください。
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+          <button type="button" class="btn btn-primary" onclick="exportUnifiedJson()">📤 統合バックアップJSONを生成・コピー</button>
+          <button type="button" class="btn btn-emerald" onclick="downloadUnifiedJsonFile()">⬇️ JSONファイルとして保存</button>
+          <button type="button" class="btn btn-amber" onclick="openResetConfirmModal()">🗑️ 統合ログを初期化</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="backup-json-area">バックアップJSONデータ（復元・個別ツールJSONの貼り付け取り込み対応）</label>
+          <textarea id="backup-json-area" class="form-textarea" rows="7" placeholder="ここに統合バックアップJSON、またはツール①〜⑤のいずれかのバックアップJSONを貼り付けて「JSONを取り込む」を押してください。"></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="importAnyJson()">📥 貼り付けたJSONを取り込む</button>
+          <label class="btn btn-ghost" style="cursor: pointer;">
+            📂 JSONファイルを選択して読込
+            <input type="file" id="json-file-input" accept=".json,application/json" style="display: none;" onchange="handleJsonFileUpload(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 常時表示下部ナビゲーション（「トップのダッシュボードへ戻る」機能） -->
+  <div class="floating-top-bar">
+    <div class="floating-top-inner">
+      <div style="font-size: 12px; color: #475569;">
+        <strong id="footer-progress-badge" style="color: #0f172a;">全体習得: 0 / 172問 (0%)</strong>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-return-top" onclick="returnToTopDashboard()">
+          ⌂ トップのダッシュボードへ戻る
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 個別ツール進捗JSON取り込みモーダル -->
+  <div id="modal-import-tool" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="section-header">
+        <h3 class="section-title" id="modal-import-title">ツール① 進捗JSON取り込み</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modal-import-tool')">✕</button>
+      </div>
+      <p style="font-size: 12px; color: #475569; margin: 0 0 10px 0;">
+        該当ツールの「学習ログ・バックアップ」タブでエクスポートしたJSON文字列を貼り付けるか、JSONファイルを選択してください。
+      </p>
+      <div class="form-group">
+        <textarea id="modal-tool-json-input" class="form-textarea" rows="6" placeholder='{"progress": ...} または {"masteredCount": ...}'></textarea>
+      </div>
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+        <label class="btn btn-ghost btn-sm" style="cursor: pointer;">
+          📂 ファイル選択
+          <input type="file" accept=".json,application/json" style="display: none;" onchange="handleModalToolFile(event)" />
+        </label>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('modal-import-tool')">キャンセル</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyModalToolJson()">反映する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- リセット確認モーダル（confirm()不使用） -->
+  <div id="modal-reset-confirm" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="section-title" style="margin-bottom: 8px; color: #b91c1c;">⚠️ 統合ダッシュボードのログ初期化確認</h3>
+      <p style="font-size: 13px; color: #334155; margin: 0 0 14px 0;">
+        統合ダッシュボードに保存されている進捗集計データおよびリンク設定を初期状態に戻しますか？（※各個別ツール側の元データ自体は削除されません）
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-reset-confirm')">キャンセル</button>
+        <button type="button" class="btn" style="background-color: #dc2626; border-color: #dc2626; color: #fff;" onclick="executeResetUnifiedData()">初期化する</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. セーフティストレージ（iOS WebView / localStorage制限時フォールバック搭載）
+       ========================================================================== */
+    const SafeStorage = (() => {
+      const memoryStore = {};
+      let available = false;
+      try {
+        const testKey = "__koho_gas_hub_test__";
+        window.localStorage.setItem(testKey, "1");
+        window.localStorage.removeItem(testKey);
+        available = true;
+      } catch (e) {
+        available = false;
+      }
+
+      return {
+        isAvailable: () => available,
+        getItem(key) {
+          if (available) {
+            try {
+              return window.localStorage.getItem(key);
+            } catch (e) {
+              return memoryStore[key] || null;
+            }
+          }
+          return memoryStore[key] || null;
+        },
+        setItem(key, val) {
+          memoryStore[key] = val;
+          if (available) {
+            try {
+              window.localStorage.setItem(key, val);
+            } catch (e) {
+              // メモリフォールバック継続
+            }
+          }
+        },
+        removeItem(key) {
+          delete memoryStore[key];
+          if (available) {
+            try {
+              window.localStorage.removeItem(key);
+            } catch (e) {}
+          }
+        }
+      };
+    })();
+
+    /* ==========================================================================
+       2. ツール①〜⑤「高圧ガス販売主任者学習」マスター定義
+       ========================================================================== */
+    const HUB_STORAGE_KEY = "koho_gas_unified_dashboard_v1";
+
+    const TOOL_DEFINITIONS = [
+      {
+        id: "tool1",
+        number: "①",
+        title: "ツール①「高圧ガス販売主任者学習」",
+        subject: "law",
+        subjectLabel: "1. 法令",
+        scope: "① 総則・定義・適用除外（16問） ／ ② 製造・貯蔵（16問）",
+        totalQuestions: 32,
+        defaultUrl: "",
+        storageKeys: [
+          "koho_gas_tool1_progress_v1",
+          "koho_gas_study_progress_v1",
+          "koho_gas_law_1_2_v1"
+        ],
+        units: [
+          { id: "t1_u1", name: "① 総則・定義・適用除外", total: 16 },
+          { id: "t1_u2", name: "② 製造・貯蔵", total: 16 }
+        ]
+      },
+      {
+        id: "tool2",
+        number: "②",
+        title: "ツール②「高圧ガス販売主任者学習」",
+        subject: "law",
+        subjectLabel: "1. 法令",
+        scope: "③ 販売事業の届出・技術上の基準（16問） ／ ④ 保安体制・販売主任者・免状・保安教育（16問）",
+        totalQuestions: 32,
+        defaultUrl: "",
+        storageKeys: [
+          "koho_gas_tool2_progress_v1",
+          "koho_gas_law_3_4_v1"
+        ],
+        units: [
+          { id: "t2_u1", name: "③ 販売事業の届出・技術上の基準", total: 16 },
+          { id: "t2_u2", name: "④ 保安体制・販売主任者・免状・保安教育", total: 16 }
+        ]
+      },
+      {
+        id: "tool3",
+        number: "③",
+        title: "ツール③「高圧ガス販売主任者学習」",
+        subject: "law",
+        subjectLabel: "1. 法令",
+        scope: "⑤ 移動・消費・廃棄（12問） ／ ⑥ 容器・附属品（12問） ／ ⑦ 危険時の措置・事故届・立入検査（12問）",
+        totalQuestions: 36,
+        defaultUrl: "",
+        storageKeys: [
+          "koho_gas_tool3_progress_v1",
+          "koho_gas_law_5_6_7_v1"
+        ],
+        units: [
+          { id: "t3_u1", name: "⑤ 移動・消費・廃棄", total: 12 },
+          { id: "t3_u2", name: "⑥ 容器・附属品", total: 12 },
+          { id: "t3_u3", name: "⑦ 危険時の措置・事故届・立入検査", total: 12 }
+        ]
+      },
+      {
+        id: "tool4",
+        number: "④",
+        title: "ツール④「高圧ガス販売主任者学習」",
+        subject: "tech",
+        subjectLabel: "2. 保安管理技術",
+        scope: "① 基礎理論・計算問題（12問） ／ ② 高圧ガスの性質と危険性（12問） ／ ③ 材料の性質と腐食・劣化（12問）",
+        totalQuestions: 36,
+        defaultUrl: "",
+        storageKeys: [
+          "koho_gas_tool4_progress_v1",
+          "koho_gas_tech_1_2_3_v1"
+        ],
+        units: [
+          { id: "t4_u1", name: "① 基礎理論・計算問題", total: 12 },
+          { id: "t4_u2", name: "② 高圧ガスの性質と危険性", total: 12 },
+          { id: "t4_u3", name: "③ 材料の性質と腐食・劣化", total: 12 }
+        ]
+      },
+      {
+        id: "tool5",
+        number: "⑤",
+        title: "ツール⑤「高圧ガス販売主任者学習」",
+        subject: "tech",
+        subjectLabel: "2. 保安管理技術",
+        scope: "④ 消費設備・燃焼器・給排気（12問） ／ ⑤ 供給設備・配管・調整器・バルク（12問） ／ ⑥ 保安管理・事故対策（12問）",
+        totalQuestions: 36,
+        defaultUrl: "",
+        storageKeys: [
+          "koho_gas_tool5_progress_v1",
+          "koho_gas_tech_4_5_v1",
+          "koho_gas_tech_4_5_6_v1"
+        ],
+        units: [
+          { id: "t5_u1", name: "④ 消費設備・燃焼器・給排気", total: 12 },
+          { id: "t5_u2", name: "⑤ 供給設備・配管・調整器・バルク", total: 12 },
+          { id: "t5_u3", name: "⑥ 保安管理・事故対策", total: 12 }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       3. アプリケーション状態管理
+       ========================================================================== */
+    let hubState = {
+      tools: {},
+      studyDates: [],
+      lastUpdated: null
+    };
+
+    let activeImportToolId = null;
+
+    function createInitialToolRecord(def) {
+      return {
+        url: def.defaultUrl || "",
+        masteredCount: 0,
+        attemptsCount: 0,
+        reviewCount: 0,
+        lastStudied: "",
+        sourceType: "未同期（手動/JSON/自動検出待機）",
+        unitMastered: def.units.map(() => 0)
+      };
+    }
+
+    function loadHubState() {
+      const raw = SafeStorage.getItem(HUB_STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            hubState = {
+              tools: parsed.tools || {},
+              studyDates: Array.isArray(parsed.studyDates) ? parsed.studyDates : [],
+              lastUpdated: parsed.lastUpdated || null
+            };
+          }
+        } catch (e) {}
+      }
+
+      TOOL_DEFINITIONS.forEach((def) => {
+        if (!hubState.tools[def.id]) {
+          hubState.tools[def.id] = createInitialToolRecord(def);
+        }
+        // unitMastered配列の整合性確保
+        if (!Array.isArray(hubState.tools[def.id].unitMastered) ||
+            hubState.tools[def.id].unitMastered.length !== def.units.length) {
+          hubState.tools[def.id].unitMastered = def.units.map(() => 0);
+        }
+      });
+    }
+
+    function saveHubState() {
+      hubState.lastUpdated = formatDateTime(new Date());
+      SafeStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(hubState));
+    }
+
+    /* ==========================================================================
+       4. 同一ブラウザ内 localStorage からの自動検出＆集計パーサー
+       ========================================================================== */
+    function parseExternalToolPayload(rawObj, def) {
+      if (!rawObj || typeof rawObj !== "object") return null;
+
+      let masteredCount = 0;
+      let attemptsCount = 0;
+      let reviewCount = 0;
+      let lastStudied = rawObj.lastStudied || rawObj.lastStudyDate || "";
+
+      // パターンA: 問題IDマップ構造 { progress: { q1: { streak: 2, attempts: 3, wrong: 1 } } } または { records: {...} }
+      const mapCandidate = rawObj.progress || rawObj.records || rawObj.questions || rawObj.stats;
+      if (mapCandidate && typeof mapCandidate === "object" && !Array.isArray(mapCandidate)) {
+        const entries = Object.values(mapCandidate);
+        if (entries.length > 0 && typeof entries[0] === "object") {
+          entries.forEach((item) => {
+            const streak = Number(item.streak || item.correctStreak || 0);
+            const mastered = Boolean(item.mastered || item.isMastered || streak >= 2);
+            const attempts = Number(item.attempts || item.totalAttempts || item.count || (mastered ? 2 : 0));
+            const wrong = Number(item.wrong || item.wrongCount || 0);
+            if (mastered) masteredCount++;
+            attemptsCount += attempts;
+            if (!mastered && (wrong > 0 || item.needsReview)) reviewCount++;
+          });
+        }
+      }
+
+      // パターンB: サマリー数値直持ち構造
+      if (masteredCount === 0 && typeof rawObj.masteredCount === "number") {
+        masteredCount = rawObj.masteredCount;
+      }
+      if (attemptsCount === 0 && typeof rawObj.attemptsCount === "number") {
+        attemptsCount = rawObj.attemptsCount;
+      }
+      if (attemptsCount === 0 && typeof rawObj.totalAttempts === "number") {
+        attemptsCount = rawObj.totalAttempts;
+      }
+      if (reviewCount === 0 && typeof rawObj.reviewCount === "number") {
+        reviewCount = rawObj.reviewCount;
+      }
+
+      // 上限クランプ
+      masteredCount = Math.max(0, Math.min(def.totalQuestions, Math.round(masteredCount)));
+      attemptsCount = Math.max(masteredCount, Math.round(attemptsCount));
+      reviewCount = Math.max(0, Math.min(def.totalQuestions - masteredCount, Math.round(reviewCount)));
+
+      // 単元別内訳の按分反映
+      const unitMastered = distributeMasteredToUnits(masteredCount, def.units);
+
+      return {
+        masteredCount,
+        attemptsCount,
+        reviewCount,
+        lastStudied: normalizeDateTimeString(lastStudied),
+        unitMastered
+      };
+    }
+
+    function distributeMasteredToUnits(totalMastered, units) {
+      let remaining = totalMastered;
+      return units.map((u) => {
+        const val = Math.min(u.total, remaining);
+        remaining -= val;
+        return val;
+      });
+    }
+
+    function autoSyncFromLocalStorage(silent = true) {
+      let syncedCount = 0;
+
+      TOOL_DEFINITIONS.forEach((def) => {
+        for (const key of def.storageKeys) {
+          const raw = SafeStorage.getItem(key);
+          if (raw) {
+            try {
+              const parsed = JSON.parse(raw);
+              const metrics = parseExternalToolPayload(parsed, def);
+              if (metrics) {
+                const current = hubState.tools[def.id];
+                current.masteredCount = metrics.masteredCount;
+                current.attemptsCount = metrics.attemptsCount;
+                current.reviewCount = metrics.reviewCount;
+                if (metrics.lastStudied) {
+                  current.lastStudied = metrics.lastStudied;
+                  recordStudyDateFromDateTime(metrics.lastStudied);
+                }
+                current.unitMastered = metrics.unitMastered;
+                current.sourceType = `自動同期済み (${key})`;
+                syncedCount++;
+                break;
+              }
+            } catch (e) {}
+          }
+        }
+      });
+
+      saveHubState();
+      renderAll();
+
+      const statusEl = document.getElementById("sync-status-text");
+      if (statusEl) {
+        statusEl.textContent = syncedCount > 0
+          ? `自動同期完了: ${syncedCount}ツール検出`
+          : `同ブラウザ内の別ツール未検出（手動入力・JSON読込対応）`;
+      }
+
+      if (!silent) {
+        showToast(
+          syncedCount > 0
+            ? `${syncedCount}件のツール進捗データを自動同期しました`
+            : "同ブラウザ内の個別ツールデータは見つかりませんでした（JSON読込または手動調整が可能です）"
+        );
+      }
+    }
+
+    /* ==========================================================================
+       5. 日時フォーマット & 学習継続日数計算
+       ========================================================================== */
+    function formatDateTime(dateObj) {
+      if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) return "";
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      const hh = String(dateObj.getHours()).padStart(2, "0");
+      const mm = String(dateObj.getMinutes()).padStart(2, "0");
+      return `${y}/${m}/${d} ${hh}:${mm}`;
+    }
+
+    function normalizeDateTimeString(str) {
+      if (!str || typeof str !== "string") return "";
+      const cleaned = str.trim().replace(/-/g, "/");
+      const match = cleaned.match(/^(\d{4}\/\d{2}\/\d{2})\s+(\d{2}:\d{2})/);
+      if (match) return `${match[1]} ${match[2]}`;
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) return formatDateTime(d);
+      return "";
+    }
+
+    function recordStudyDateFromDateTime(dtStr) {
+      if (!dtStr) return;
+      const datePart = dtStr.split(" ")[0];
+      if (datePart && !hubState.studyDates.includes(datePart)) {
+        hubState.studyDates.push(datePart);
+      }
+    }
+
+    function calculateStudyDaysCount(latestDateTime) {
+      const dateSet = new Set(hubState.studyDates || []);
+      TOOL_DEFINITIONS.forEach((def) => {
+        const dt = hubState.tools[def.id]?.lastStudied;
+        if (dt) {
+          const dPart = dt.split(" ")[0];
+          if (dPart) dateSet.add(dPart);
+        }
+      });
+      if (latestDateTime) {
+        const dPart = latestDateTime.split(" ")[0];
+        if (dPart) dateSet.add(dPart);
+      }
+      return dateSet.size;
+    }
+
+    /* ==========================================================================
+       6. 画面描画（総合ダッシュボード・ツール一覧・設定画面）
+       ========================================================================== */
+    function renderAll() {
+      renderDashboardSummary();
+      renderToolsList();
+      renderSettingsForms();
+      updateReturnUrlDisplay();
+    }
+
+    function renderDashboardSummary() {
+      let totalQuestions = 0;
+      let totalMastered = 0;
+      let totalAttempts = 0;
+      let totalReview = 0;
+
+      let lawTotal = 0;
+      let lawMastered = 0;
+      let techTotal = 0;
+      let techMastered = 0;
+
+      let latestDateTime = "";
+
+      TOOL_DEFINITIONS.forEach((def) => {
+        const rec = hubState.tools[def.id];
+        totalQuestions += def.totalQuestions;
+        totalMastered += rec.masteredCount;
+        totalAttempts += rec.attemptsCount;
+        totalReview += rec.reviewCount;
+
+        if (def.subject === "law") {
+          lawTotal += def.totalQuestions;
+          lawMastered += rec.masteredCount;
+        } else {
+          techTotal += def.totalQuestions;
+          techMastered += rec.masteredCount;
+        }
+
+        if (rec.lastStudied && rec.lastStudied > latestDateTime) {
+          latestDateTime = rec.lastStudied;
+        }
+      });
+
+      const masteryRate = totalQuestions > 0 ? Math.round((totalMastered / totalQuestions) * 100) : 0;
+      const lawRate = lawTotal > 0 ? Math.round((lawMastered / lawTotal) * 100) : 0;
+      const techRate = techTotal > 0 ? Math.round((techMastered / techTotal) * 100) : 0;
+      const studyDays = calculateStudyDaysCount(latestDateTime);
+
+      // 4列KPIカード更新
+      document.getElementById("kpi-mastery-rate").textContent = `${masteryRate}%`;
+      document.getElementById("kpi-mastery-count").textContent = `${totalMastered} / ${totalQuestions}問 習得済み`;
+      document.getElementById("kpi-total-attempts").textContent = `${totalAttempts}回`;
+      document.getElementById("kpi-review-count").textContent = `${totalReview}問`;
+      document.getElementById("kpi-streak-days").textContent = `${studyDays}日`;
+      document.getElementById("kpi-last-studied").textContent = latestDateTime
+        ? `最終学習：${latestDateTime}`
+        : `最終学習：----/--/-- --:--`;
+
+      // 科目別サマリー更新
+      document.getElementById("law-summary-text").textContent = `${lawRate}% (${lawMastered}/${lawTotal}問)`;
+      document.getElementById("law-progress-bar").style.width = `${lawRate}%`;
+
+      document.getElementById("tech-summary-text").textContent = `${techRate}% (${techMastered}/${techTotal}問)`;
+      document.getElementById("tech-progress-bar").style.width = `${techRate}%`;
+
+      // 下部バー進捗表示更新
+      document.getElementById("footer-progress-badge").textContent =
+        `全体習得: ${totalMastered} / ${totalQuestions}問 (${masteryRate}%)`;
+    }
+
+    function renderToolsList() {
+      const container = document.getElementById("tools-container");
+      container.innerHTML = "";
+
+      TOOL_DEFINITIONS.forEach((def) => {
+        const rec = hubState.tools[def.id];
+        const rate = def.totalQuestions > 0 ? Math.round((rec.masteredCount / def.totalQuestions) * 100) : 0;
+        const hasUrl = Boolean(rec.url && rec.url.trim() !== "");
+
+        const card = document.createElement("div");
+        card.className = `tool-card ${def.subject === "tech" ? "tech" : ""}`;
+
+        const unitHtml = def.units.map((u, idx) => {
+          const uMastered = rec.unitMastered[idx] || 0;
+          const uRate = u.total > 0 ? Math.round((uMastered / u.total) * 100) : 0;
+          return `
+            <div class="unit-row">
+              <span style="font-weight: 600; color: #1e293b;">${escapeHtml(u.name)}</span>
+              <span style="color: #475569; white-space: nowrap;">${uMastered} / ${u.total}問 (${uRate}%)</span>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="tool-card-top">
+            <div>
+              <div class="tool-badge-row">
+                <span class="badge ${def.subject === "law" ? "badge-law" : "badge-tech"}">${def.subjectLabel}</span>
+                <span class="badge badge-status-sync">${escapeHtml(rec.sourceType)}</span>
+              </div>
+              <h3 class="tool-name">${escapeHtml(def.title)}</h3>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 18px; font-weight: 700; color: ${def.subject === "law" ? "#2563eb" : "#059669"};">${rate}%</div>
+              <div style="font-size: 11px; color: #64748b;">${rec.masteredCount} / ${def.totalQuestions}問 習得</div>
+            </div>
+          </div>
+
+          <p class="tool-scope">${escapeHtml(def.scope)}</p>
+
+          <div class="progress-track" style="margin-bottom: 10px;">
+            <div class="progress-fill ${def.subject === "tech" ? "emerald" : ""}" style="width: ${rate}%;"></div>
+          </div>
+
+          <div class="tool-metrics">
+            <div class="tool-metric-item">累計演習: <strong>${rec.attemptsCount}回</strong></div>
+            <div class="tool-metric-item">要復習: <strong>${rec.reviewCount}問</strong></div>
+            <div class="tool-metric-item">最終学習: <strong>${rec.lastStudied || "----/--/-- --:--"}</strong></div>
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openToolLink('${def.id}')">
+              ${hasUrl ? `🚀 ${def.title} を開く` : `📱 ${def.title} を開く（クイック管理）`}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openToolImportModal('${def.id}')">
+              📥 進捗JSON読込
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleUnitBreakdown('breakdown-${def.id}')">
+              ▾ 単元内訳を見る
+            </button>
+          </div>
+
+          <div id="breakdown-${def.id}" class="unit-breakdown">
+            ${unitHtml}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderSettingsForms() {
+      const container = document.getElementById("settings-tools-container");
+      container.innerHTML = "";
+
+      TOOL_DEFINITIONS.forEach((def) => {
+        const rec = hubState.tools[def.id];
+        const card = document.createElement("div");
+        card.className = `tool-card ${def.subject === "tech" ? "tech" : ""}`;
+
+        card.innerHTML = `
+          <div class="tool-card-top">
+            <div>
+              <span class="badge ${def.subject === "law" ? "badge-law" : "badge-tech"}">${def.subjectLabel}（全${def.totalQuestions}問）</span>
+              <h3 class="tool-name" style="margin-top: 4px;">${escapeHtml(def.title)}</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveSingleToolSetting('${def.id}')">
+              保存する
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-url-${def.id}">リンク先URL（公開URLまたはローカルパス）</label>
+            <input type="url" id="input-url-${def.id}" class="form-input" value="${escapeHtml(rec.url)}" placeholder="例: https://example.com/tool1.html（未入力時は内蔵クイック進捗ビューが開きます）" />
+          </div>
+
+          <div class="inline-grid-3">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="input-mastered-${def.id}">習得済み問題数（0〜${def.totalQuestions}）</label>
+              <input type="number" id="input-mastered-${def.id}" class="form-input" min="0" max="${def.totalQuestions}" value="${rec.masteredCount}" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="input-attempts-${def.id}">累計演習回数</label>
+              <input type="number" id="input-attempts-${def.id}" class="form-input" min="0" value="${rec.attemptsCount}" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="input-review-${def.id}">要復習問題数</label>
+              <input type="number" id="input-review-${def.id}" class="form-input" min="0" max="${def.totalQuestions}" value="${rec.reviewCount}" />
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       7. リンク遷移 ＆ 「トップのダッシュボードへ戻る」双方向機能
+       ========================================================================== */
+    function openToolLink(toolId) {
+      const def = TOOL_DEFINITIONS.find((t) => t.id === toolId);
+      const rec = hubState.tools[toolId];
+      if (!def || !rec) return;
+
+      const targetUrl = (rec.url || "").trim();
+      if (targetUrl) {
+        // 戻り先トップURLをクエリに付与し、同一タブ内で遷移
+        const topUrl = getCleanTopUrl();
+        const separator = targetUrl.includes("?") ? "&" : "?";
+        const fullUrl = `${targetUrl}${separator}return_to=${encodeURIComponent(topUrl)}`;
+        showToast(`${def.title} を開いています...`);
+        window.location.href = fullUrl;
+      } else {
+        // URL未設定時は、アプリ内クイック進捗ビューを開き、「トップのダッシュボードへ戻る」導線を提供
+        openToolBridgeView(toolId);
+      }
+    }
+
+    function openToolBridgeView(toolId) {
+      const def = TOOL_DEFINITIONS.find((t) => t.id === toolId);
+      const rec = hubState.tools[toolId];
+      if (!def || !rec) return;
+
+      document.getElementById("view-dashboard").classList.add("hidden");
+      document.getElementById("view-details").classList.add("hidden");
+      document.getElementById("view-backup").classList.add("hidden");
+
+      const bridgeSec = document.getElementById("view-tool-bridge");
+      bridgeSec.classList.remove("hidden");
+
+      document.getElementById("bridge-tool-title").textContent = def.title;
+      document.getElementById("bridge-tool-desc").textContent = `${def.subjectLabel}：${def.scope}`;
+
+      const rate = def.totalQuestions > 0 ? Math.round((rec.masteredCount / def.totalQuestions) * 100) : 0;
+
+      document.getElementById("bridge-card-body").innerHTML = `
+        <div class="section-header">
+          <h3 class="section-title">📌 ${escapeHtml(def.title)} クイック進捗記録＆リンク設定</h3>
+          <span class="badge ${def.subject === "law" ? "badge-law" : "badge-tech"}">全${def.totalQuestions}問</span>
+        </div>
+        <p style="font-size: 12px; color: #475569; margin: 0 0 12px 0;">
+          このツールのURLが未登録のため、統合ダッシュボード内のクイック管理画面を表示しています。<br />
+          下記から学習結果を直接記録するか、ツールのURLを登録して直接開くことができます。
+        </p>
+
+        <div class="tool-metrics" style="margin-bottom: 14px;">
+          <div class="tool-metric-item">現在の習得率: <strong>${rate}% (${rec.masteredCount}/${def.totalQuestions}問)</strong></div>
+          <div class="tool-metric-item">累計演習: <strong>${rec.attemptsCount}回</strong></div>
+          <div class="tool-metric-item">最終学習: <strong>${rec.lastStudied || "----/--/-- --:--"}</strong></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="quickIncrementProgress('${def.id}', 1)">
+            ＋1問 習得記録を追加
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="quickIncrementProgress('${def.id}', 4)">
+            ＋4問 習得記録を追加
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openToolImportModal('${def.id}')">
+            📥 バックアップJSONから同期
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bridge-url-input">このツールの公開URL / ファイルURLを登録</label>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <input type="url" id="bridge-url-input" class="form-input" style="flex: 1; min-width: 220px;" value="${escapeHtml(rec.url)}" placeholder="https://..." />
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveBridgeUrl('${def.id}')">URLを保存して開く</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; text-align: right;">
+          <button type="button" class="btn btn-primary" onclick="returnToTopDashboard()">
+            ⌂ トップのダッシュボードへ戻る
+          </button>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function quickIncrementProgress(toolId, delta) {
+      const def = TOOL_DEFINITIONS.find((t) => t.id === toolId);
+      const rec = hubState.tools[toolId];
+      if (!def || !rec) return;
+
+      const nowStr = formatDateTime(new Date());
+      rec.masteredCount = Math.min(def.totalQuestions, rec.masteredCount + delta);
+      rec.attemptsCount += delta;
+      rec.lastStudied = nowStr;
+      rec.sourceType = "クイック記録更新";
+      rec.unitMastered = distributeMasteredToUnits(rec.masteredCount, def.units);
+      recordStudyDateFromDateTime(nowStr);
+
+      saveHubState();
+      renderAll();
+      openToolBridgeView(toolId);
+      showToast(`${def.title} の習得数を +${delta}問 記録しました`);
+    }
+
+    function saveBridgeUrl(toolId) {
+      const input = document.getElementById("bridge-url-input");
+      if (!input) return;
+      const val = input.value.trim();
+      hubState.tools[toolId].url = val;
+      saveHubState();
+      renderAll();
+      if (val) {
+        openToolLink(toolId);
+      } else {
+        showToast("URLを入力してください");
+      }
+    }
+
+    function returnToTopDashboard() {
+      document.getElementById("view-tool-bridge").classList.add("hidden");
+      switchTab("dashboard");
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#top");
+        }
+      } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("トップのダッシュボードへ戻りました");
+    }
+
+    /* ==========================================================================
+       8. タブ切替 & アコーディオン & 設定保存
+       ========================================================================== */
+    function switchTab(tabName) {
+      document.getElementById("view-tool-bridge").classList.add("hidden");
+      document.getElementById("view-dashboard").classList.toggle("hidden", tabName !== "dashboard");
+      document.getElementById("view-details").classList.toggle("hidden", tabName !== "details");
+      document.getElementById("view-backup").classList.toggle("hidden", tabName !== "backup");
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+    }
+
+    function toggleUnitBreakdown(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) el.classList.toggle("open");
+    }
+
+    function saveSingleToolSetting(toolId, silent = false) {
+      const def = TOOL_DEFINITIONS.find((t) => t.id === toolId);
+      const rec = hubState.tools[toolId];
+      if (!def || !rec) return;
+
+      const urlVal = (document.getElementById(`input-url-${toolId}`)?.value || "").trim();
+      const masteredVal = Number(document.getElementById(`input-mastered-${toolId}`)?.value || 0);
+      const attemptsVal = Number(document.getElementById(`input-attempts-${toolId}`)?.value || 0);
+      const reviewVal = Number(document.getElementById(`input-review-${toolId}`)?.value || 0);
+
+      const clampedMastered = Math.max(0, Math.min(def.totalQuestions, Math.round(masteredVal)));
+      const clampedAttempts = Math.max(clampedMastered, Math.round(attemptsVal));
+      const clampedReview = Math.max(0, Math.min(def.totalQuestions - clampedMastered, Math.round(reviewVal)));
+
+      const changedProgress = clampedMastered !== rec.masteredCount || clampedAttempts !== rec.attemptsCount;
+
+      rec.url = urlVal;
+      rec.masteredCount = clampedMastered;
+      rec.attemptsCount = clampedAttempts;
+      rec.reviewCount = clampedReview;
+      rec.unitMastered = distributeMasteredToUnits(clampedMastered, def.units);
+
+      if (changedProgress) {
+        const nowStr = formatDateTime(new Date());
+        rec.lastStudied = nowStr;
+        rec.sourceType = "手動更新済み";
+        recordStudyDateFromDateTime(nowStr);
+      }
+
+      saveHubState();
+      renderAll();
+      if (!silent) {
+        showToast(`${def.title} の設定・進捗を保存しました`);
+      }
+    }
+
+    function saveAllToolSettings() {
+      TOOL_DEFINITIONS.forEach((def) => saveSingleToolSetting(def.id, true));
+      showToast("全5ツールの設定・進捗を保存しました");
+    }
+
+    /* ==========================================================================
+       9. 個別ツールJSON読込モーダル & 統合バックアップ機能
+       ========================================================================== */
+    function openToolImportModal(toolId) {
+      const def = TOOL_DEFINITIONS.find((t) => t.id === toolId);
+      if (!def) return;
+      activeImportToolId = toolId;
+      document.getElementById("modal-import-title").textContent = `${def.title} 進捗JSON取り込み`;
+      document.getElementById("modal-tool-json-input").value = "";
+      document.getElementById("modal-import-tool").classList.add("open");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    function handleModalToolFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("modal-tool-json-input").value = e.target.result || "";
+      };
+      reader.readAsText(file);
+    }
+
+    function applyModalToolJson() {
+      if (!activeImportToolId) return;
+      const rawText = document.getElementById("modal-tool-json-input").value.trim();
+      if (!rawText) {
+        showToast("JSONデータを貼り付けてください");
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(rawText);
+        const def = TOOL_DEFINITIONS.find((t) => t.id === activeImportToolId);
+        const metrics = parseExternalToolPayload(parsed, def);
+        if (!metrics) {
+          showToast("有効な進捗データ形式が見つかりませんでした");
+          return;
+        }
+
+        const rec = hubState.tools[def.id];
+        rec.masteredCount = metrics.masteredCount;
+        rec.attemptsCount = metrics.attemptsCount;
+        rec.reviewCount = metrics.reviewCount;
+        rec.lastStudied = metrics.lastStudied || formatDateTime(new Date());
+        rec.unitMastered = metrics.unitMastered;
+        rec.sourceType = "JSON読込同期済み";
+        recordStudyDateFromDateTime(rec.lastStudied);
+
+        saveHubState();
+        renderAll();
+        closeModal("modal-import-tool");
+        showToast(`${def.title} の進捗を取り込みました（${rec.masteredCount}/${def.totalQuestions}問）`);
+      } catch (e) {
+        showToast("JSONの形式が正しくありません");
+      }
+    }
+
+    function exportUnifiedJson() {
+      const jsonStr = JSON.stringify(hubState, null, 2);
+      const area = document.getElementById("backup-json-area");
+      area.value = jsonStr;
+      copyTextToClipboard(jsonStr);
+      showToast("統合バックアップJSONを生成し、クリップボードにコピーしました");
+    }
+
+    function downloadUnifiedJsonFile() {
+      const jsonStr = JSON.stringify(hubState, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `koho_gas_unified_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("統合バックアップJSONファイルをダウンロードしました");
+    }
+
+    function handleJsonFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("backup-json-area").value = e.target.result || "";
+        importAnyJson();
+      };
+      reader.readAsText(file);
+    }
+
+    function importAnyJson() {
+      const rawText = document.getElementById("backup-json-area").value.trim();
+      if (!rawText) {
+        showToast("JSONデータを入力してください");
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(rawText);
+        // 統合バックアップ形式の場合
+        if (parsed && parsed.tools && typeof parsed.tools === "object") {
+          TOOL_DEFINITIONS.forEach((def) => {
+            if (parsed.tools[def.id]) {
+              hubState.tools[def.id] = {
+                ...createInitialToolRecord(def),
+                ...parsed.tools[def.id]
+              };
+            }
+          });
+          if (Array.isArray(parsed.studyDates)) {
+            hubState.studyDates = parsed.studyDates;
+          }
+          saveHubState();
+          renderAll();
+          showToast("統合バックアップから全ツールの進捗を復元しました");
+          return;
+        }
+
+        showToast("統合バックアップ形式のJSONを指定してください（個別ツールJSONは各カードの「進捗JSON読込」から取り込めます）");
+      } catch (e) {
+        showToast("JSONの解析に失敗しました");
+      }
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById("modal-reset-confirm").classList.add("open");
+    }
+
+    function executeResetUnifiedData() {
+      SafeStorage.removeItem(HUB_STORAGE_KEY);
+      hubState = { tools: {}, studyDates: [], lastUpdated: null };
+      TOOL_DEFINITIONS.forEach((def) => {
+        hubState.tools[def.id] = createInitialToolRecord(def);
+      });
+      saveHubState();
+      renderAll();
+      closeModal("modal-reset-confirm");
+      showToast("統合ダッシュボードのログを初期化しました");
+    }
+
+    /* ==========================================================================
+       10. URLコピー & ユーティリティ
+       ========================================================================== */
+    function getCleanTopUrl() {
+      try {
+        const url = new URL(window.location.href);
+        url.hash = "top";
+        return url.toString();
+      } catch (e) {
+        return window.location.href.split("#")[0] + "#top";
+      }
+    }
+
+    function updateReturnUrlDisplay() {
+      const input = document.getElementById("top-return-url-display");
+      if (input) input.value = getCleanTopUrl();
+    }
+
+    function copyTopDashboardUrl() {
+      const url = getCleanTopUrl();
+      copyTextToClipboard(url);
+      showToast("トップダッシュボードのURLをコピーしました");
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       11. 初期化イベント
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadHubState();
+      autoSyncFromLocalStorage(true);
+
+      // タブクリック登録
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // ヘッダーボタン登録
+      document.getElementById("btn-copy-top-url").addEventListener("click", copyTopDashboardUrl);
+      document.getElementById("btn-sync-now").addEventListener("click", () => autoSyncFromLocalStorage(false));
+    });
+  </script>
+</body>
+</html>
